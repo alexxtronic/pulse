@@ -11,6 +11,7 @@ A live system monitor for Apple silicon Macs: a menu bar item, a draggable deskt
   - **CPU:** per-core load, GPU busy %, fans, thermal throttling.
   - **Memory:** breakdown, compression, swap, and a 5-hour history with clickable spikes that show which apps grew.
   - **Battery:** history since 100% with clickable usage peaks, battery use by app, sleep and wake-ups, what's keeping the Mac awake, charger details, time-left estimates and battery temperature.
+  - **AI:** your ChatGPT plan's weekly and 5-hour limit % (from Codex), and tokens used by Claude Code and Codex today, this week, per day and per model.
 
 ## Build
 
@@ -36,4 +37,8 @@ ditto build/Pulse.app /Applications/Pulse.app && open /Applications/Pulse.app
 
 ## Data
 
-History is stored locally in `~/Library/Application Support/Pulse/` (battery log: 3 days, memory log: 1 day). Nothing leaves the Mac.
+History is stored locally in `~/Library/Application Support/Pulse/` (battery log: 3 days, memory log: 1 day). AI usage is read from the logs Claude Code (`~/.claude/projects`) and Codex (`~/.codex/sessions`) already keep. Nothing leaves the Mac.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

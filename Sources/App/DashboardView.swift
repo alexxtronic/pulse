@@ -3,7 +3,7 @@ import Charts
 import AppKit
 
 enum DashTab: String, CaseIterable, Identifiable {
-    case energy = "Energy", cpu = "CPU", memory = "Memory", battery = "Battery"
+    case energy = "Energy", cpu = "CPU", memory = "Memory", battery = "Battery", ai = "AI"
     var id: String { rawValue }
 }
 
@@ -26,7 +26,7 @@ struct DashboardView: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            .frame(maxWidth: 420)
+            .frame(maxWidth: 480)
 
             Group {
                 switch ui.tab {
@@ -34,6 +34,7 @@ struct DashboardView: View {
                 case .cpu: CPUTab(monitor: monitor, coreSummary: coreSummary)
                 case .memory: MemoryTab(monitor: monitor)
                 case .battery: BatteryTab(monitor: monitor)
+                case .ai: AIUsageTab(usage: monitor.aiUsage)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)

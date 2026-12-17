@@ -72,6 +72,7 @@ final class Monitor: ObservableObject {
     private var lastSwap: (UInt64, UInt64)?
     let batteryHistory = BatteryHistory()
     let memoryHistory = MemoryHistory()
+    let aiUsage = AIUsageMonitor()
     private var lastTemps: Thermals?
     private let queue = DispatchQueue(label: "pulse.sampler", qos: .utility)
     private var timer: DispatchSourceTimer?

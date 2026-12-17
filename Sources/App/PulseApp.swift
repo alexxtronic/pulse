@@ -75,6 +75,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let t = NSMenuItem(title: "Top drain: \(top.name) (\(Fmt.watts(top.avgWatts)))", action: nil, keyEquivalent: ""); t.isEnabled = false
             menu.addItem(t)
         }
+        let ai = monitor.aiUsage
+        var aiParts: [String] = []
+        if let w = ai.codexLimits?.weekly { aiParts.append(String(format: "ChatGPT %.0f%% of weekly limit", w.currentPercent)) }
+        if ai.claude.week.total > 0 { aiParts.append("Claude \(Fmt.tokens(ai.claude.week.total)) tokens this week") }
+        if !aiParts.isEmpty {
+            let a = NSMenuItem(title: aiParts.joined(separator: "  ·  "), action: nil, keyEquivalent: ""); a.isEnabled = false
+            menu.addItem(a)
+        }
         menu.addItem(.separator())
         menu.addItem(item("Open Dashboard", #selector(openDashboardAction), "d"))
         menu.addItem(.separator())
